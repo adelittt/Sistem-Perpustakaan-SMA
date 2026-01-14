@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" alignment="TOP_CENTER" prefWidth="550" prefHeight="600" 
+      style="-fx-background-color: #f3e5f5;" xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="example.MainController">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="TABUNGIN - JAVA FX" 
+           style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #9c27b0;"/>
+
+    <VBox fx:id="panelLogin" spacing="15" 
+          style="-fx-border-color: #ce93d8; -fx-border-width: 2; -fx-border-radius: 10; -fx-padding: 20; -fx-background-color: white;">
+        
+        <Label text="Login atau Daftar Akun" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+        
+        <HBox spacing="15">
+            <RadioButton fx:id="rbBiasa" text="Tabungan Biasa" selected="true">
+                <toggleGroup>
+                    <ToggleGroup fx:id="tipeTabungan"/>
+                </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="rbAnak" text="Tabungan Anak" toggleGroup="$tipeTabungan"/>
+        </HBox>
+
+        <GridPane hgap="10" vgap="15">
+            <Label text="Nama:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="tfNama" promptText="Masukkan nama" GridPane.rowIndex="0" GridPane.columnIndex="1" HBox.hgrow="ALWAYS"/>
+            
+            <Label text="PIN:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="tfPIN" promptText="Masukkan 4 digit PIN" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            
+            <Label fx:id="lblOrtu" text="Orang Tua:" visible="false" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="tfOrtu" visible="false" promptText="Nama Wali" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <VBox spacing="10">
+            <Button text="Login" onAction="#handleLogin" maxWidth="Infinity" 
+                    style="-fx-background-color: #9c27b0; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            
+            <Button text="Daftar Akun Baru" onAction="#handleRegister" maxWidth="Infinity" 
+                    style="-fx-background-color: #4caf50; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </VBox>
+    </VBox>
+
+    <VBox fx:id="panelMenu" spacing="15" visible="false" managed="false" 
+          style="-fx-border-color: #4caf50; -fx-border-width: 2; -fx-border-radius: 10; -fx-padding: 20; -fx-background-color: white;">
+        
+        <Label text="Menu Transaksi" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+        
+        <FlowPane hgap="10" vgap="10" alignment="CENTER">
+            <Button text="Setor" onAction="#handleSetor" prefWidth="80" style="-fx-cursor: hand;"/>
+            <Button text="Tarik" onAction="#handleTarik" prefWidth="80" style="-fx-cursor: hand;"/>
+            <Button text="Cek Saldo" onAction="#handleSaldo" prefWidth="80" style="-fx-cursor: hand;"/>
+            <Button text="Riwayat" onAction="#handleRiwayat" prefWidth="80" style="-fx-cursor: hand;"/>
+            <Button text="Logout" onAction="#handleLogout" prefWidth="80" 
+                    style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-cursor: hand;"/>
+        </FlowPane>
+    </VBox>
+
+    <Label text="Status/Output:" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="areaOutput" editable="false" prefHeight="200" wrapText="true"
+              style="-fx-control-inner-background: #faf5fc; -fx-font-family: 'Monospaced'; -fx-border-color: #ce93d8;"/>
+</VBox>
