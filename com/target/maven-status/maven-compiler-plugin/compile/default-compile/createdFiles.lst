@@ -1,5 +1,10 @@
-example\MainApp.class
 example\MainController.class
 example\methodTabungan.class
 module-info.class
+punyaKarin\db\DatabaseConfig.class
+example\MainApp.class
+punyaKarin\app\SneakyrskuFX.class
+punyaKarin\db\transaksiDAO.class
+punyaKarin\model\Sepatu.class
 example\TabunganAnak.class
+punyaKarin\main.class

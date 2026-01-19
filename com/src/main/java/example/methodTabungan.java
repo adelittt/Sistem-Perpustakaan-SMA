@@ -3,22 +3,29 @@ package example;
 import java.util.ArrayList;
 
 public class methodTabungan {
-    protected double saldo;
-    protected String nama;
-    protected int pin;
-    protected ArrayList<String> riwayatTransaksi;
+    // variable, tipe data, encaptulation (protected)
+        protected double saldo;
+        protected String nama;
+        protected int pin;
+        protected String noTelp;
+        protected ArrayList<String> riwayatTransaksi;
 
-    public methodTabungan(String nama, int pin, double saldo) {
+
+    // constructor dengan parameter
+    public methodTabungan(String nama, int pin, double saldo, String noTelp) {
         this.nama = nama;
         this.pin = pin;
         this.saldo = saldo;
+        this.noTelp = noTelp;
         this.riwayatTransaksi = new ArrayList<>();
     }
 
+    // constructor kosong
     public methodTabungan() {
         this.nama = "";
         this.pin = 0;
         this.saldo = 0;
+        this.noTelp = "";
         this.riwayatTransaksi = new ArrayList<>();
     }
 
@@ -26,6 +33,7 @@ public class methodTabungan {
         return riwayatTransaksi;
     }
 
+    // method getter & setter (encaptulation)
     public String getNama() {
         return nama;
     }
@@ -42,87 +50,73 @@ public class methodTabungan {
         this.saldo = saldo;
     }
 
-    public int getPin() {
-        return pin;
+    public String getNoTelp(){
+        return noTelp;
     }
 
-    public void setPin(int pin) {
-        this.pin = pin;
+    public void setNoTelp(String noTelp){
+        this.noTelp = noTelp;
     }
 
-    public void tampilkanData() {
-        System.out.println("----- DATA NASABAH -----");
-        System.out.println("Nama: " + nama);
-        System.out.println("Saldo anda saat ini: Rp." + saldo);
-        System.out.println("======================================");
-    }
-
+    // method function
     public void setor(double jumlah) {
-        if (jumlah < 50000) {
-            throw new IllegalArgumentException("Minimal jumlah setor Rp.50.000");
+        if (jumlah < 50000) { // control statement
+            throw new IllegalArgumentException("Minimal jumlah setor Rp.50.000"); // exception handling
         }
-        saldo += jumlah;
+        saldo += jumlah; // expression perhitungan
         riwayatTransaksi.add("Setor: Rp." + jumlah);
-        System.out.println("----- Setoran berhasil! -----");
-        System.out.println("Anda menyetor: Rp." + jumlah);
     }
 
     public void tarik(double jumlah) {
         if (jumlah <= 0) {
-            throw new IllegalArgumentException("Jumlah penarikan harus lebih dari 0 rupiah!");
+            throw new IllegalArgumentException("Jumlah penarikan harus lebih dari 0!");
+        } // control statement if-else
+        if (jumlah < 50000) {
+            throw new IllegalArgumentException("Minimal penarikan adalah Rp50.000!");
         }
         if (jumlah > saldo) {
             throw new IllegalArgumentException("Saldo tidak mencukupi.");
         }
-        saldo -= jumlah;
+        saldo -= jumlah; // expression perhitungan
         riwayatTransaksi.add("Tarik: Rp." + jumlah);
-        System.out.println("----- Penarikan berhasil! -----");
-        System.out.println("Anda menarik: Rp." + jumlah);
     }
 
     public void tampilkanRiwayat() {
-        System.out.println("\n=========== RIWAYAT TRANSAKSI ===========");
         if (riwayatTransaksi.isEmpty()) {
             System.out.println("Belum ada transaksi");
-        } else {
-            for (String r : riwayatTransaksi) {
+        } else { // control statement if-else dan looping
+            for (String r : riwayatTransaksi) { 
                 System.out.println(r);
             }
         }
-        System.out.println("=========================================");
     }
 }
 
+// inheritance
 class TabunganAnak extends methodTabungan {
     private String namaOrangTua;
     private double limitTarik;
 
-    public TabunganAnak(String nama, int pin, double saldoAwal, String namaOrangTua, double limitTarik) {
-        this.nama = nama;
-        this.pin = pin;
-        this.saldo = saldoAwal;
+    public TabunganAnak(String nama, int pin, double saldoAwal, String noTelp, String namaOrangTua, double limitTarik) {
+        super(nama, pin, saldoAwal, noTelp);
         this.namaOrangTua = namaOrangTua;
         this.limitTarik = limitTarik;
     }
 
+    public String getNamaOrangTua(){
+        return namaOrangTua;
+    }
+
+    // polymorphism (method override)
     @Override
     public void tarik(double jumlah) {
         if (jumlah > limitTarik) {
-            throw new IllegalArgumentException("GAGAL! Penarikan melebihi batas harian Rp." + limitTarik);
+            throw new IllegalArgumentException("GAGAL! Melebihi limit: Rp." + limitTarik);
         } else if (jumlah > saldo) {
-            throw new IllegalArgumentException("GAGAL! Saldo anda tidak mencukupi");
+            throw new IllegalArgumentException("GAGAL! Saldo tidak mencukupi");
         } else {
-            saldo -= jumlah;
-            riwayatTransaksi.add("Anda menarik: Rp."+jumlah +("Limit sisa: Rp."+(limitTarik-jumlah)+")"));
+            saldo -= jumlah; 
+            riwayatTransaksi.add("Tarik Anak: Rp." + jumlah);
         }
-    }
-
-    @Override
-    public void tampilkanData() {
-        System.out.println("----- DATA NASABAH (TABUNGAN ANAK) -----");
-        System.out.println("Nama: " + getNama());
-        System.out.println("Nama Orang Tua: " + namaOrangTua);
-        System.out.println("Saldo anda saat ini: Rp." + getSaldo());
-        System.out.println("===========================================");
     }
 }
